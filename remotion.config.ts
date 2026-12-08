@@ -11,3 +11,9 @@ Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
+
+// The bundled chrome-headless-shell crashes on this machine: its GPU child
+// process reports "icudtl.dat not found in bundle" and takes the browser down
+// with it. Chrome for Testing is Remotion's other managed browser and renders
+// fine, so use it instead of passing --chrome-mode on every render.
+Config.setChromeMode("chrome-for-testing");
