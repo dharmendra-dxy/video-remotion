@@ -1,9 +1,8 @@
 import { loadFont } from "@remotion/google-fonts/Manrope";
 
-// Loads Manrope and blocks rendering until the font is ready.
-// Components reference the family as the literal "Manrope" in their inline
-// styles so that Studio can still edit those styles.
+// Loads Manrope across weights for consistent typography across standalone
+// scenes and the full product composition.
 loadFont("normal", {
-  weights: ["500", "800"],
+  weights: ["400", "500", "600", "700", "800"],
   subsets: ["latin"],
 });
