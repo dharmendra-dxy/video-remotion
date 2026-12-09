@@ -1,6 +1,7 @@
 import { Composition, Folder } from "remotion";
 import { BrandIntro } from "./BrandIntro";
 import { FiveDaysToThirtyMinutes } from "./FiveDaysToThirtyMinutes";
+import { OnboardedBeforeDayOne } from "./OnboardedBeforeDayOne";
 import { OneEmployeeEndToEnd } from "./OneEmployeeEndToEnd";
 import { TrueTymProductVideo } from "./TrueTymProductVideo";
 import { Wordmark } from "./Wordmark";
@@ -17,6 +18,13 @@ import { FD10RunPayroll } from "./scenes/fd/FD10RunPayroll";
 import { FD11Payslips } from "./scenes/fd/FD11Payslips";
 import { FD12ThePayoff } from "./scenes/fd/FD12ThePayoff";
 import { FD13CTA } from "./scenes/fd/FD13CTA";
+import { OB01Problem } from "./scenes/ob/OB01Problem";
+import { OB02Turn } from "./scenes/ob/OB02Turn";
+import { OB03InviteInfo } from "./scenes/ob/OB03InviteInfo";
+import { OB04BankDocuments } from "./scenes/ob/OB04BankDocuments";
+import { OB05SalaryStructure } from "./scenes/ob/OB05SalaryStructure";
+import { OB06DayOne } from "./scenes/ob/OB06DayOne";
+import { OB07CTA } from "./scenes/ob/OB07CTA";
 import { OE1Questions } from "./scenes/oe/OE1Questions";
 import { OE2DayOne } from "./scenes/oe/OE2DayOne";
 import { OE3PunchIn } from "./scenes/oe/OE3PunchIn";
@@ -60,6 +68,15 @@ export const RemotionRoot: React.FC = () => {
         id="FiveDaysToThirtyMinutes"
         component={FiveDaysToThirtyMinutes}
         durationInFrames={2940}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+
+      <Composition
+        id="OnboardedBeforeDayOne"
+        component={OnboardedBeforeDayOne}
+        durationInFrames={2700}
         fps={30}
         width={1920}
         height={1080}
@@ -254,6 +271,16 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="FD11Payslips" component={FD11Payslips} durationInFrames={193} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#F3FBF7" } }} />
         <Composition id="FD12ThePayoff" component={FD12ThePayoff} durationInFrames={190} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#FFFFFF" } }} />
         <Composition id="FD13CTA" component={FD13CTA} durationInFrames={313} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#1C4E39" } }} />
+      </Folder>
+
+      <Folder name="OnboardingScenes">
+        <Composition id="OB01Problem" component={OB01Problem} durationInFrames={420} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#E5E7EB" } }} />
+        <Composition id="OB02Turn" component={OB02Turn} durationInFrames={180} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#F3FBF7" } }} />
+        <Composition id="OB03InviteInfo" component={OB03InviteInfo} durationInFrames={360} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#F3FBF7" } }} />
+        <Composition id="OB04BankDocuments" component={OB04BankDocuments} durationInFrames={540} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#F3FBF7" } }} />
+        <Composition id="OB05SalaryStructure" component={OB05SalaryStructure} durationInFrames={432} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#F3FBF7" } }} />
+        <Composition id="OB06DayOne" component={OB06DayOne} durationInFrames={492} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#F3FBF7" } }} />
+        <Composition id="OB07CTA" component={OB07CTA} durationInFrames={300} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#1C4E39" } }} />
       </Folder>
 
       <Folder name="Elements">
