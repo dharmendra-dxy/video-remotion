@@ -4,6 +4,7 @@ import { FiveDaysToThirtyMinutes } from "./FiveDaysToThirtyMinutes";
 import { OnboardedBeforeDayOne } from "./OnboardedBeforeDayOne";
 import { OneEmployeeEndToEnd } from "./OneEmployeeEndToEnd";
 import { TrueTymProductVideo } from "./TrueTymProductVideo";
+import { TrueTymProductVideo3D } from "./TrueTymProductVideo3D";
 import { Wordmark } from "./Wordmark";
 import { FD01Hook } from "./scenes/fd/FD01Hook";
 import { FD02Attendance } from "./scenes/fd/FD02Attendance";
@@ -42,6 +43,14 @@ import { Scene5Leave } from "./scenes/Scene5Leave";
 import { Scene6Payroll } from "./scenes/Scene6Payroll";
 import { Scene7Insight } from "./scenes/Scene7Insight";
 import { Scene8CTA } from "./scenes/Scene8CTA";
+import { Scene1Chaos3D } from "./scenes3d/Scene1Chaos3D";
+import { Scene2Turn3D } from "./scenes3d/Scene2Turn3D";
+import { Scene3Attendance3D } from "./scenes3d/Scene3Attendance3D";
+import { Scene4Shifts3D } from "./scenes3d/Scene4Shifts3D";
+import { Scene5Leave3D } from "./scenes3d/Scene5Leave3D";
+import { Scene6Payroll3D } from "./scenes3d/Scene6Payroll3D";
+import { Scene7Insight3D } from "./scenes3d/Scene7Insight3D";
+import { Scene8CTA3D } from "./scenes3d/Scene8CTA3D";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -49,6 +58,15 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="TrueTymProductVideo"
         component={TrueTymProductVideo}
+        durationInFrames={1620}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+
+      <Composition
+        id="TrueTymProductVideo3D"
+        component={TrueTymProductVideo3D}
         durationInFrames={1620}
         fps={30}
         width={1920}
@@ -163,6 +181,97 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Scene8CTA"
           component={Scene8CTA}
+          durationInFrames={308}
+          fps={30}
+          width={1920}
+          height={1080}
+          defaultProps={{
+            style: { backgroundColor: "#1C4E39" },
+          }}
+        />
+      </Folder>
+
+      <Folder name="Scenes3D">
+        <Composition
+          id="Scene1Chaos3D"
+          component={Scene1Chaos3D}
+          durationInFrames={258}
+          fps={30}
+          width={1920}
+          height={1080}
+          defaultProps={{
+            style: { backgroundColor: "#F6FAF7" },
+          }}
+        />
+        <Composition
+          id="Scene2Turn3D"
+          component={Scene2Turn3D}
+          durationInFrames={132}
+          fps={30}
+          width={1920}
+          height={1080}
+          defaultProps={{
+            style: { backgroundColor: "#FFFFFF" },
+          }}
+        />
+        <Composition
+          id="Scene3Attendance3D"
+          component={Scene3Attendance3D}
+          durationInFrames={188}
+          fps={30}
+          width={1920}
+          height={1080}
+          defaultProps={{
+            style: { backgroundColor: "#F3FBF7" },
+          }}
+        />
+        <Composition
+          id="Scene4Shifts3D"
+          component={Scene4Shifts3D}
+          durationInFrames={236}
+          fps={30}
+          width={1920}
+          height={1080}
+          defaultProps={{
+            style: { backgroundColor: "#FFFFFF" },
+          }}
+        />
+        <Composition
+          id="Scene5Leave3D"
+          component={Scene5Leave3D}
+          durationInFrames={140}
+          fps={30}
+          width={1920}
+          height={1080}
+          defaultProps={{
+            style: { backgroundColor: "#F3FBF7" },
+          }}
+        />
+        <Composition
+          id="Scene6Payroll3D"
+          component={Scene6Payroll3D}
+          durationInFrames={226}
+          fps={30}
+          width={1920}
+          height={1080}
+          defaultProps={{
+            style: { backgroundColor: "#FFFFFF" },
+          }}
+        />
+        <Composition
+          id="Scene7Insight3D"
+          component={Scene7Insight3D}
+          durationInFrames={204}
+          fps={30}
+          width={1920}
+          height={1080}
+          defaultProps={{
+            style: { backgroundColor: "#F3FBF7" },
+          }}
+        />
+        <Composition
+          id="Scene8CTA3D"
+          component={Scene8CTA3D}
           durationInFrames={308}
           fps={30}
           width={1920}
