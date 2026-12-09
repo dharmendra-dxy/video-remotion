@@ -1,8 +1,22 @@
 import { Composition, Folder } from "remotion";
 import { BrandIntro } from "./BrandIntro";
+import { FiveDaysToThirtyMinutes } from "./FiveDaysToThirtyMinutes";
 import { OneEmployeeEndToEnd } from "./OneEmployeeEndToEnd";
 import { TrueTymProductVideo } from "./TrueTymProductVideo";
 import { Wordmark } from "./Wordmark";
+import { FD01Hook } from "./scenes/fd/FD01Hook";
+import { FD02Attendance } from "./scenes/fd/FD02Attendance";
+import { FD03LeaveLOP } from "./scenes/fd/FD03LeaveLOP";
+import { FD04OvertimeStatutory } from "./scenes/fd/FD04OvertimeStatutory";
+import { FD05PayslipsRedo } from "./scenes/fd/FD05PayslipsRedo";
+import { FD06TheCost } from "./scenes/fd/FD06TheCost";
+import { FD07TheCut } from "./scenes/fd/FD07TheCut";
+import { FD08Initiate } from "./scenes/fd/FD08Initiate";
+import { FD09Review } from "./scenes/fd/FD09Review";
+import { FD10RunPayroll } from "./scenes/fd/FD10RunPayroll";
+import { FD11Payslips } from "./scenes/fd/FD11Payslips";
+import { FD12ThePayoff } from "./scenes/fd/FD12ThePayoff";
+import { FD13CTA } from "./scenes/fd/FD13CTA";
 import { OE1Questions } from "./scenes/oe/OE1Questions";
 import { OE2DayOne } from "./scenes/oe/OE2DayOne";
 import { OE3PunchIn } from "./scenes/oe/OE3PunchIn";
@@ -37,6 +51,15 @@ export const RemotionRoot: React.FC = () => {
         id="OneEmployeeEndToEnd"
         component={OneEmployeeEndToEnd}
         durationInFrames={2790}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+
+      <Composition
+        id="FiveDaysToThirtyMinutes"
+        component={FiveDaysToThirtyMinutes}
+        durationInFrames={2940}
         fps={30}
         width={1920}
         height={1080}
@@ -215,6 +238,22 @@ export const RemotionRoot: React.FC = () => {
           height={1080}
           defaultProps={{ style: { backgroundColor: "#1C4E39" } }}
         />
+      </Folder>
+
+      <Folder name="FiveDaysScenes">
+        <Composition id="FD01Hook" component={FD01Hook} durationInFrames={172} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#F8FAFC" } }} />
+        <Composition id="FD02Attendance" component={FD02Attendance} durationInFrames={212} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#E5E7EB" } }} />
+        <Composition id="FD03LeaveLOP" component={FD03LeaveLOP} durationInFrames={254} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#E5E7EB" } }} />
+        <Composition id="FD04OvertimeStatutory" component={FD04OvertimeStatutory} durationInFrames={311} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#E5E7EB" } }} />
+        <Composition id="FD05PayslipsRedo" component={FD05PayslipsRedo} durationInFrames={277} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#1E242B" } }} />
+        <Composition id="FD06TheCost" component={FD06TheCost} durationInFrames={119} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#1E242B" } }} />
+        <Composition id="FD07TheCut" component={FD07TheCut} durationInFrames={98} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#FFFFFF" } }} />
+        <Composition id="FD08Initiate" component={FD08Initiate} durationInFrames={276} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#FFFFFF" } }} />
+        <Composition id="FD09Review" component={FD09Review} durationInFrames={343} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#F3FBF7" } }} />
+        <Composition id="FD10RunPayroll" component={FD10RunPayroll} durationInFrames={254} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#FFFFFF" } }} />
+        <Composition id="FD11Payslips" component={FD11Payslips} durationInFrames={193} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#F3FBF7" } }} />
+        <Composition id="FD12ThePayoff" component={FD12ThePayoff} durationInFrames={190} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#FFFFFF" } }} />
+        <Composition id="FD13CTA" component={FD13CTA} durationInFrames={313} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#1C4E39" } }} />
       </Folder>
 
       <Folder name="Elements">

@@ -5,14 +5,17 @@ import "../font";
 type SceneCaptionPillInnerProps = {
   readonly children: React.ReactNode;
   readonly style?: React.CSSProperties;
+  readonly variant?: "green" | "grey";
 };
 
 const SceneCaptionPillInner: React.FC<SceneCaptionPillInnerProps> = ({
   children,
   style,
+  variant = "green",
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const isGrey = variant === "grey";
 
   return (
     <div
@@ -24,6 +27,7 @@ const SceneCaptionPillInner: React.FC<SceneCaptionPillInnerProps> = ({
         display: "flex",
         justifyContent: "center",
         pointerEvents: "none",
+        zIndex: 55,
         opacity: interpolate(frame, [0.25 * fps, 0.75 * fps], [0, 1], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
@@ -48,11 +52,15 @@ const SceneCaptionPillInner: React.FC<SceneCaptionPillInnerProps> = ({
           fontWeight: 700,
           letterSpacing: "-0.02em",
           color: "#FFFFFF",
-          backgroundColor: "#1C4E39",
+          backgroundColor: isGrey ? "#2B313A" : "#1C4E39",
           padding: "16px 38px",
           borderRadius: 9999,
-          border: "2px solid rgba(141, 227, 43, 0.45)",
-          boxShadow: "0 18px 40px rgba(28, 78, 57, 0.22)",
+          border: isGrey
+            ? "2px solid rgba(220, 38, 38, 0.55)"
+            : "2px solid rgba(141, 227, 43, 0.45)",
+          boxShadow: isGrey
+            ? "0 18px 40px rgba(0, 0, 0, 0.28)"
+            : "0 18px 40px rgba(28, 78, 57, 0.22)",
           whiteSpace: "nowrap",
           ...style,
         }}
