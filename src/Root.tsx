@@ -1,5 +1,6 @@
 import { Composition, Folder } from "remotion";
 import { BrandIntro } from "./BrandIntro";
+import { Reel01Attendance } from "./quantumtech/Reel01Attendance";
 import { FiveDaysToThirtyMinutes } from "./FiveDaysToThirtyMinutes";
 import { OnboardedBeforeDayOne } from "./OnboardedBeforeDayOne";
 import { OneEmployeeEndToEnd } from "./OneEmployeeEndToEnd";
@@ -390,6 +391,28 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="OB05SalaryStructure" component={OB05SalaryStructure} durationInFrames={432} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#F3FBF7" } }} />
         <Composition id="OB06DayOne" component={OB06DayOne} durationInFrames={492} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#F3FBF7" } }} />
         <Composition id="OB07CTA" component={OB07CTA} durationInFrames={300} fps={30} width={1920} height={1080} defaultProps={{ style: { backgroundColor: "#1C4E39" } }} />
+      </Folder>
+
+      <Folder name="Quantumtech">
+        <Composition
+          id="Reel01-Attendance"
+          component={Reel01Attendance}
+          durationInFrames={1185}
+          fps={30}
+          width={1080}
+          height={1920}
+          calculateMetadata={({ props }) => ({
+            durationInFrames: Math.round(props.durationSeconds * 30),
+          })}
+          defaultProps={{
+            title: "हाज़िरी का रजिस्टर",
+            brandName: "Quantum Tech Digital",
+            platformTag: "School Management Platform",
+            durationSeconds: 39.5,
+            voSrc: "audio/quantumtech-reel-1.mp3",
+            musicSrc: "",
+          }}
+        />
       </Folder>
 
       <Folder name="Elements">
