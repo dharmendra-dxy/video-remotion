@@ -15,6 +15,27 @@ export const QT_COLORS = {
   white: "#FFFFFF",
 } as const;
 
+export const QT_BLUE_COLORS = {
+  bg: "#FFFFFF", // crisp white solution background
+  bgProblem: "#F1F5FA", // cool slate-white problem background
+  bgSoftBlue: "#EFF6FF", // soft ice-blue studio tint
+  bgLift: "#FFFFFF", // elevated white card surface
+  brand: "#1D4ED8", // Quantum Tech Digital royal blue — primary accent
+  brandBright: "#2563EB", // vibrant cobalt blue
+  brandDeep: "#0F2D7A", // deep royal navy
+  accent: "#0284C7", // sky-cyan secondary accent
+  accentLight: "#38BDF8", // glowing sky highlight
+  borderBlue: "#BFDBFE", // crisp subtle card border
+  ink: "#0F172A", // high-contrast slate-navy ink on white
+  muted: "#475569", // readable slate gray on white
+  paper: "#FDFCF7", // warm paper tone for kaccha register
+  paperBeige: "#EAE2CF", // dusty register paper tone
+  danger: "#DC2626", // sharp red for problem / missing / middleman X
+  ok: "#16A34A", // emerald green for verified paid / direct bank
+  whatsapp: "#16A34A", // WhatsApp reminder pill green
+  white: "#FFFFFF",
+} as const;
+
 export const REEL_WIDTH = 1080;
 export const REEL_HEIGHT = 1920;
 export const REEL_FPS = 30;

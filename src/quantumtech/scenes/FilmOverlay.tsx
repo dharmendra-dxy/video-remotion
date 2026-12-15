@@ -1,12 +1,16 @@
 import React from "react";
 import { random, useCurrentFrame } from "remotion";
+import type { QuantumThemeVariant } from "../types";
 
 /**
- * Deterministic 6% film grain + soft vignette overlay so 2D and 3D layers
+ * Deterministic film grain + soft vignette overlay so 2D and 3D layers
  * inhabit the same visual world without color banding.
  */
-export const FilmOverlay: React.FC = () => {
+export const FilmOverlay: React.FC<{
+  readonly variant?: QuantumThemeVariant;
+}> = ({ variant = "dark" }) => {
   const frame = useCurrentFrame();
+  const isWhiteBlue = variant === "whiteBlue";
   // Shift deterministic offset every 2 frames for subtle organic grain without Math.random()
   const step = Math.floor(frame / 2);
   const ox = Math.round((random(`grain-x-${step}`) - 0.5) * 40);
@@ -25,11 +29,12 @@ export const FilmOverlay: React.FC = () => {
         style={{
           position: "absolute",
           inset: 0,
-          background:
-            "radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 54%, rgba(2,5,10,0.48) 100%)",
+          background: isWhiteBlue
+            ? "radial-gradient(ellipse at 50% 48%, rgba(255,255,255,0) 60%, rgba(191,219,254,0.34) 100%)"
+            : "radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 54%, rgba(2,5,10,0.48) 100%)",
         }}
       />
-      {/* Deterministic SVG micro-grain at ~6% opacity */}
+      {/* Deterministic SVG micro-grain */}
       <svg
         width="1160"
         height="2000"
@@ -37,8 +42,8 @@ export const FilmOverlay: React.FC = () => {
           position: "absolute",
           left: -40 + ox,
           top: -40 + oy,
-          opacity: 0.06,
-          mixBlendMode: "overlay",
+          opacity: isWhiteBlue ? 0.035 : 0.06,
+          mixBlendMode: isWhiteBlue ? "multiply" : "overlay",
         }}
       >
         <filter id="qt-film-grain">

@@ -5,7 +5,15 @@ export type SceneKind =
   | "phoneTap"
   | "featureOrbit"
   | "trustLine"
-  | "logoOutro";
+  | "logoOutro"
+  | "calendarFees"
+  | "threePiles"
+  | "lostReceipt"
+  | "feesPhone"
+  | "qrDirectFlow"
+  | "feesDashboard";
+
+export type QuantumThemeVariant = "dark" | "whiteBlue";
 
 export type TransitionKind = "cut" | "whipLeft" | "whipRight" | "wipe";
 

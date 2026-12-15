@@ -4,15 +4,15 @@ import {
   AbsoluteFill,
   Sequence,
   Track,
-  interpolate,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { breathingScale, whipProgress } from "./anim";
+import { breathingScale } from "./anim";
 import { Captions } from "./captions/Captions";
 import "./fonts";
 import { BeatHeadline } from "./scenes/BeatHeadline";
+import { BeatTransitionWrapper } from "./scenes/BeatTransitionWrapper";
 import { FeatureChips2D } from "./scenes/FeatureChips2D";
 import { FilmOverlay } from "./scenes/FilmOverlay";
 import { LogoOutro } from "./scenes/LogoOutro";
@@ -21,7 +21,7 @@ import { EmptyChair2D, PaperChaos2D } from "./scenes/ProblemScenes2D";
 import { REEL_01_DATA } from "./scripts/reel01";
 import { QT_COLORS } from "./theme";
 import { Reel3DStage } from "./three/Reel3DStage";
-import type { Beat, SfxCue, TransitionKind } from "./types";
+import type { Beat, SfxCue } from "./types";
 
 export type Reel01Props = {
   readonly title: string;
@@ -32,52 +32,6 @@ export type Reel01Props = {
   readonly musicSrc: string;
   readonly beats?: readonly Beat[];
   readonly sfxCues?: readonly SfxCue[];
-};
-
-const BeatTransitionWrapper: React.FC<{
-  readonly kind: TransitionKind;
-  readonly children: React.ReactNode;
-}> = ({ kind, children }) => {
-  const frame = useCurrentFrame();
-
-  if (kind === "whipLeft" || kind === "whipRight") {
-    const p = whipProgress(frame, 5);
-    const dir = kind === "whipLeft" ? 1 : -1;
-    const dx = dir * p * 320;
-    const ghostAlpha = p * 0.35;
-
-    return (
-      <AbsoluteFill>
-        {p > 0.02 && (
-          <AbsoluteFill
-            style={{
-              translate: `${dx + dir * 28}px 0px`,
-              opacity: ghostAlpha,
-            }}
-          >
-            {children}
-          </AbsoluteFill>
-        )}
-        <AbsoluteFill style={{ translate: `${dx}px 0px` }}>
-          {children}
-        </AbsoluteFill>
-      </AbsoluteFill>
-    );
-  }
-
-  if (kind === "wipe") {
-    const pct = interpolate(frame, [0, 6], [100, 0], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-    });
-    return (
-      <AbsoluteFill style={{ clipPath: `inset(0 ${pct}% 0 0)` }}>
-        {children}
-      </AbsoluteFill>
-    );
-  }
-
-  return <AbsoluteFill>{children}</AbsoluteFill>;
 };
 
 export const Reel01Attendance: React.FC<Reel01Props> = ({

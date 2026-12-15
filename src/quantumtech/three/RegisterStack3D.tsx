@@ -19,9 +19,19 @@ const REGISTER_COLORS = [
 
 export const RegisterStack3D: React.FC<{
   readonly localFrame: number;
-  readonly dissolveProgress: number; // 0 = solid stack, 0..1 = disintegrates into amber particles
+  readonly dissolveProgress: number; // 0 = solid stack, 0..1 = disintegrates into particles
   readonly position?: readonly [number, number, number];
-}> = ({ localFrame, dissolveProgress, position = [0, -0.35, 0] }) => {
+  readonly particleColor?: string;
+  readonly deskColor?: string;
+  readonly blendingMode?: THREE.Blending;
+}> = ({
+  localFrame,
+  dissolveProgress,
+  position = [0, -0.35, 0],
+  particleColor = QT_COLORS.brand,
+  deskColor = "#4A3222",
+  blendingMode = THREE.AdditiveBlending,
+}) => {
   const { fps } = useVideoConfig();
 
   // Deterministic dust puffs for problem state
@@ -113,7 +123,7 @@ export const RegisterStack3D: React.FC<{
           depth={5.2}
           radius={0.08}
           bevelSize={0.015}
-          color="#4A3222"
+          color={deskColor}
           roughness={0.85}
           metalness={0.04}
           position={[0, -1.05, 0]}
@@ -224,16 +234,16 @@ export const RegisterStack3D: React.FC<{
         </points>
       )}
 
-      {/* Disintegration Amber Points funneling into the Phone */}
+      {/* Disintegration Points funneling into the Phone */}
       {dissolveProgress > 0.001 && dissolveProgress < 0.99 && (
         <points geometry={dissolveGeo}>
           <pointsMaterial
-            color={QT_COLORS.brand}
-            size={0.068}
+            color={particleColor}
+            size={0.075}
             transparent
             opacity={interpolate(dissolveProgress, [0, 0.15, 0.8, 1], [0.4, 1, 0.9, 0])}
             sizeAttenuation
-            blending={THREE.AdditiveBlending}
+            blending={blendingMode}
             depthWrite={false}
           />
         </points>

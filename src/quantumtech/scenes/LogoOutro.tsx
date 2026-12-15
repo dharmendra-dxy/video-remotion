@@ -9,14 +9,23 @@ import {
 } from "remotion";
 import { ENTER, POP } from "../anim";
 import { FONT_DEVANAGARI, FONT_LATIN } from "../fonts";
-import { QT_COLORS, SAFE_ZONE } from "../theme";
+import { QT_BLUE_COLORS, QT_COLORS, SAFE_ZONE } from "../theme";
+import type { QuantumThemeVariant } from "../types";
 
 export const LogoOutro: React.FC<{
   readonly brandName: string;
   readonly platformTag: string;
-}> = ({ brandName, platformTag }) => {
-  const frame = useCurrentFrame(); // Local frame inside Beat 7 (0..185)
+  readonly tagline?: string;
+  readonly variant?: QuantumThemeVariant;
+}> = ({
+  brandName,
+  platformTag,
+  tagline = "अपने स्कूल को कागज़ से आज़ाद कीजिए",
+  variant = "dark",
+}) => {
+  const frame = useCurrentFrame(); // Local frame inside Outro beat
   const { fps, durationInFrames } = useVideoConfig();
+  const isWhiteBlue = variant === "whiteBlue";
 
   const logoPop = spring({ frame, fps, config: POP });
   const textEnter = spring({ frame: Math.max(0, frame - 8), fps, config: ENTER });
@@ -25,7 +34,7 @@ export const LogoOutro: React.FC<{
   // Pulsing CTA chip
   const pulse = 1 + Math.sin(frame * 0.22) * 0.035;
 
-  // Hold clean lockup until final 12 frames, then ease subtly toward dark slate for clean loop
+  // Hold clean lockup until final 12 frames, then ease subtly for clean loop
   const fadeStart = Math.max(24, durationInFrames - 12);
   const loopDim = interpolate(frame, [fadeStart, durationInFrames], [0, 0.28], {
     extrapolateLeft: "clamp",
@@ -37,9 +46,10 @@ export const LogoOutro: React.FC<{
       style={{
         position: "absolute",
         inset: 0,
-        backgroundColor: QT_COLORS.bg,
-        backgroundImage:
-          "radial-gradient(circle at 50% 42%, rgba(0, 167, 215, 0.2) 0%, rgba(248, 194, 13, 0.1) 36%, #02050A 78%)",
+        backgroundColor: isWhiteBlue ? QT_BLUE_COLORS.bg : QT_COLORS.bg,
+        backgroundImage: isWhiteBlue
+          ? "radial-gradient(circle at 50% 40%, #EFF6FF 0%, #FFFFFF 52%, #DBEAFE 100%)"
+          : "radial-gradient(circle at 50% 42%, rgba(0, 167, 215, 0.2) 0%, rgba(248, 194, 13, 0.1) 36%, #02050A 78%)",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -67,9 +77,12 @@ export const LogoOutro: React.FC<{
             height: 212,
             borderRadius: 48,
             overflow: "hidden",
-            border: `3.5px solid ${QT_COLORS.accent}`,
-            boxShadow:
-              "0 24px 68px rgba(0, 167, 215, 0.34), 0 0 36px rgba(248, 194, 13, 0.2)",
+            border: isWhiteBlue
+              ? `4px solid ${QT_BLUE_COLORS.brand}`
+              : `3.5px solid ${QT_COLORS.accent}`,
+            boxShadow: isWhiteBlue
+              ? "0 24px 64px rgba(29, 78, 216, 0.28), 0 0 36px rgba(2, 132, 199, 0.2)"
+              : "0 24px 68px rgba(0, 167, 215, 0.34), 0 0 36px rgba(248, 194, 13, 0.2)",
             backgroundColor: "#06113D",
           }}
         >
@@ -97,7 +110,7 @@ export const LogoOutro: React.FC<{
             fontFamily: FONT_LATIN,
             fontSize: 66,
             fontWeight: 800,
-            color: QT_COLORS.white,
+            color: isWhiteBlue ? QT_BLUE_COLORS.brandDeep : QT_COLORS.white,
             letterSpacing: "-0.02em",
             lineHeight: 1.08,
           }}
@@ -111,7 +124,7 @@ export const LogoOutro: React.FC<{
             fontFamily: FONT_LATIN,
             fontSize: 28,
             fontWeight: 700,
-            color: QT_COLORS.accent,
+            color: isWhiteBlue ? QT_BLUE_COLORS.brandBright : QT_COLORS.accent,
             letterSpacing: "0.06em",
             textTransform: "uppercase",
           }}
@@ -125,12 +138,12 @@ export const LogoOutro: React.FC<{
             fontFamily: FONT_DEVANAGARI,
             fontSize: 44,
             fontWeight: 800,
-            color: QT_COLORS.paper,
+            color: isWhiteBlue ? QT_BLUE_COLORS.ink : QT_COLORS.paper,
             lineHeight: 1.28,
             maxWidth: 820,
           }}
         >
-          अपने स्कूल को कागज़ से आज़ाद कीजिए
+          {tagline}
         </div>
       </div>
 
@@ -145,8 +158,10 @@ export const LogoOutro: React.FC<{
           scale: `${interpolate(ctaPop, [0, 1], [0.6, 1]) * pulse}`,
           padding: "24px 52px",
           borderRadius: 999,
-          backgroundColor: QT_COLORS.brand,
-          boxShadow: "0 18px 46px rgba(248, 194, 13, 0.36)",
+          backgroundColor: isWhiteBlue ? QT_BLUE_COLORS.brand : QT_COLORS.brand,
+          boxShadow: isWhiteBlue
+            ? "0 18px 46px rgba(29, 78, 216, 0.34)"
+            : "0 18px 46px rgba(248, 194, 13, 0.36)",
           display: "flex",
           alignItems: "center",
           gap: 16,
@@ -157,7 +172,7 @@ export const LogoOutro: React.FC<{
             fontFamily: FONT_DEVANAGARI,
             fontSize: 34,
             fontWeight: 800,
-            color: QT_COLORS.ink,
+            color: isWhiteBlue ? QT_BLUE_COLORS.white : QT_COLORS.ink,
           }}
         >
           डेमो मुफ़्त है • लिंक नीचे
@@ -170,7 +185,7 @@ export const LogoOutro: React.FC<{
           style={{
             position: "absolute",
             inset: 0,
-            backgroundColor: "#14100C",
+            backgroundColor: isWhiteBlue ? QT_BLUE_COLORS.bgProblem : "#14100C",
             opacity: loopDim,
             pointerEvents: "none",
           }}

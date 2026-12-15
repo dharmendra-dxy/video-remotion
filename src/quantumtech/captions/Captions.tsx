@@ -1,8 +1,8 @@
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { FONT_DEVANAGARI, FONT_LATIN } from "../fonts";
-import { QT_COLORS, SAFE_ZONE } from "../theme";
-import type { Beat, CaptionWord } from "../types";
+import { QT_BLUE_COLORS, QT_COLORS, SAFE_ZONE } from "../theme";
+import type { Beat, CaptionWord, QuantumThemeVariant } from "../types";
 
 /**
  * Chunks caption words into short Devanagari phrases (max 4 words per chunk,
@@ -30,10 +30,12 @@ const getChunkForTime = (
 
 export const Captions: React.FC<{
   readonly beat: Beat;
-}> = ({ beat }) => {
+  readonly variant?: QuantumThemeVariant;
+}> = ({ beat, variant = "dark" }) => {
   const frame = useCurrentFrame(); // Local frame inside beat Sequence
   const { fps } = useVideoConfig();
   const currentSec = beat.startSec + frame / fps;
+  const isWhiteBlue = variant === "whiteBlue";
 
   const chunk = getChunkForTime(beat.captionWords, currentSec);
   if (chunk.length === 0) return null;
@@ -61,9 +63,15 @@ export const Captions: React.FC<{
         style={{
           padding: "16px 28px",
           borderRadius: 24,
-          backgroundColor: "rgba(9, 11, 12, 0.84)",
-          border: "1.5px solid rgba(255, 255, 255, 0.12)",
-          boxShadow: "0 14px 36px rgba(0, 0, 0, 0.5)",
+          backgroundColor: isWhiteBlue
+            ? "rgba(15, 45, 122, 0.94)"
+            : "rgba(9, 11, 12, 0.84)",
+          border: isWhiteBlue
+            ? "2px solid rgba(56, 189, 248, 0.48)"
+            : "1.5px solid rgba(255, 255, 255, 0.12)",
+          boxShadow: isWhiteBlue
+            ? "0 14px 36px rgba(29, 78, 216, 0.24)"
+            : "0 14px 36px rgba(0, 0, 0, 0.5)",
           maxWidth: 840,
           textAlign: "center",
           lineHeight: 1.42,
@@ -73,6 +81,10 @@ export const Captions: React.FC<{
           const isActive =
             currentSec >= item.startSec && currentSec <= item.endSec + 0.08;
           const isPast = currentSec > item.endSec + 0.08;
+
+          const activeColor = isWhiteBlue
+            ? QT_BLUE_COLORS.accentLight
+            : QT_COLORS.brand;
 
           return (
             <span
@@ -84,10 +96,10 @@ export const Captions: React.FC<{
                 fontSize: 38,
                 fontWeight: 800,
                 color: isActive
-                  ? QT_COLORS.brand
+                  ? activeColor
                   : isPast
                     ? QT_COLORS.white
-                    : "rgba(255, 255, 255, 0.72)",
+                    : "rgba(255, 255, 255, 0.78)",
                 scale: isActive ? "1.06" : "1",
               }}
             >

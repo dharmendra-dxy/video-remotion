@@ -1,6 +1,8 @@
 import { Composition, Folder } from "remotion";
 import { BrandIntro } from "./BrandIntro";
 import { Reel01Attendance } from "./quantumtech/Reel01Attendance";
+import { Reel02Fees } from "./quantumtech/Reel02Fees";
+import { waitForQuantumFonts } from "./quantumtech/fonts";
 import { FiveDaysToThirtyMinutes } from "./FiveDaysToThirtyMinutes";
 import { OnboardedBeforeDayOne } from "./OnboardedBeforeDayOne";
 import { OneEmployeeEndToEnd } from "./OneEmployeeEndToEnd";
@@ -410,6 +412,28 @@ export const RemotionRoot: React.FC = () => {
             platformTag: "School Management Platform",
             durationSeconds: 39.5,
             voSrc: "audio/quantumtech-reel-1.mp3",
+            musicSrc: "",
+          }}
+        />
+        <Composition
+          id="Reel02-Fees"
+          component={Reel02Fees}
+          durationInFrames={1410}
+          fps={30}
+          width={1080}
+          height={1920}
+          calculateMetadata={async ({ props }) => {
+            await waitForQuantumFonts();
+            return {
+              durationInFrames: Math.round(props.durationSeconds * 30),
+            };
+          }}
+          defaultProps={{
+            title: "किसकी फीस बाकी है?",
+            brandName: "Quantum Tech Digital",
+            platformTag: "School Management Platform",
+            durationSeconds: 47,
+            voSrc: "audio/quantumtech-reel-2.mp3",
             musicSrc: "",
           }}
         />
