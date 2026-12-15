@@ -22,9 +22,10 @@ import {
 import { FilmOverlay } from "./scenes/FilmOverlay";
 import { LogoOutro } from "./scenes/LogoOutro";
 import { REEL_02_DATA } from "./scripts/reel02";
+import { applyHookToBeats } from "./scripts/hooks";
 import { QT_BLUE_COLORS } from "./theme";
 import { Reel02_3DStage } from "./three/Reel02_3DStage";
-import type { Beat, SfxCue } from "./types";
+import type { Beat, HookId, SfxCue } from "./types";
 
 export type Reel02Props = {
   readonly title: string;
@@ -33,6 +34,7 @@ export type Reel02Props = {
   readonly durationSeconds: number;
   readonly voSrc: string;
   readonly musicSrc: string;
+  readonly hookId?: HookId;
   readonly beats?: readonly Beat[];
   readonly sfxCues?: readonly SfxCue[];
 };
@@ -42,13 +44,15 @@ export const Reel02Fees: React.FC<Reel02Props> = ({
   platformTag,
   voSrc,
   musicSrc,
-  beats = REEL_02_DATA.beats,
+  hookId = "default",
+  beats: rawBeats = REEL_02_DATA.beats,
   sfxCues = REEL_02_DATA.sfxCues,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const stageScale = breathingScale(frame);
   const currentSec = frame / fps;
+  const beats = applyHookToBeats(rawBeats, hookId);
 
   // Determine whether VO is playing for music ducking if musicSrc & voSrc are provided
   const isVoActive =

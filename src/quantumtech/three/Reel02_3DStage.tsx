@@ -11,44 +11,7 @@ import { DashboardGlass3D } from "./DashboardGlass3D";
 import { PhoneFees3D } from "./PhoneFees3D";
 import { QrMoneyFlow3D } from "./QrMoneyFlow3D";
 import { RegisterStack3D } from "./RegisterStack3D";
-
-const WhiteBlueLightsRig: React.FC<{ readonly isSolution: boolean }> = ({
-  isSolution,
-}) => {
-  return (
-    <>
-      <ambientLight intensity={isSolution ? 1.15 : 1.05} color="#FFFFFF" />
-      <hemisphereLight
-        args={[
-          "#FFFFFF",
-          isSolution ? "#DBEAFE" : "#CBD5E1",
-          isSolution ? 0.95 : 0.8,
-        ]}
-      />
-      {/* Primary soft studio key light */}
-      <directionalLight
-        position={[4.5, 6.0, 6.5]}
-        intensity={isSolution ? 1.45 : 1.35}
-        color="#FFFFFF"
-        castShadow
-        shadow-mapSize-width={1024}
-        shadow-mapSize-height={1024}
-      />
-      {/* Cool Royal Blue accent fill */}
-      <directionalLight
-        position={[-4.2, 2.8, 4.5]}
-        intensity={isSolution ? 0.95 : 0.65}
-        color={isSolution ? "#93C5FD" : "#CBD5E1"}
-      />
-      {/* Crisp sky-blue rim light from behind */}
-      <directionalLight
-        position={[0, 3.5, -5.0]}
-        intensity={isSolution ? 1.35 : 0.75}
-        color={QT_BLUE_COLORS.accentLight}
-      />
-    </>
-  );
-};
+import { WhiteBlueLightsRig } from "./WhiteBlueLightsRig";
 
 export const Reel02_3DStage: React.FC<{
   readonly beats: readonly Beat[];

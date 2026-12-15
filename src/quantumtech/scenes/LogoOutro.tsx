@@ -17,11 +17,13 @@ export const LogoOutro: React.FC<{
   readonly platformTag: string;
   readonly tagline?: string;
   readonly variant?: QuantumThemeVariant;
+  readonly showSchoolBadge?: boolean;
 }> = ({
   brandName,
   platformTag,
   tagline = "अपने स्कूल को कागज़ से आज़ाद कीजिए",
   variant = "dark",
+  showSchoolBadge = false,
 }) => {
   const frame = useCurrentFrame(); // Local frame inside Outro beat
   const { fps, durationInFrames } = useVideoConfig();
@@ -60,6 +62,26 @@ export const LogoOutro: React.FC<{
         paddingRight: SAFE_ZONE.right,
       }}
     >
+      {/* Optional School Building / Small-Town Pride Pill (Reel 4) */}
+      {showSchoolBadge && (
+        <div
+          style={{
+            marginBottom: 24,
+            padding: "10px 26px",
+            borderRadius: 999,
+            backgroundColor: QT_BLUE_COLORS.bgSoftBlue,
+            border: `2px solid ${QT_BLUE_COLORS.brand}`,
+            fontFamily: FONT_DEVANAGARI,
+            fontSize: 25,
+            fontWeight: 800,
+            color: QT_BLUE_COLORS.brandDeep,
+            opacity: textEnter,
+          }}
+        >
+          🏫 छोटा बजट • बड़ा सिस्टम • हर शहर का स्कूल
+        </div>
+      )}
+
       {/* Quantum Tech Digital Official Logo */}
       <div
         style={{

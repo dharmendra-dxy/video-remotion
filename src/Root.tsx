@@ -1,8 +1,13 @@
 import { Composition, Folder } from "remotion";
 import { BrandIntro } from "./BrandIntro";
+import { HookClip } from "./quantumtech/HookClip";
 import { Reel01Attendance } from "./quantumtech/Reel01Attendance";
 import { Reel02Fees } from "./quantumtech/Reel02Fees";
+import { Reel03Results } from "./quantumtech/Reel03Results";
+import { Reel04SevenRegisters } from "./quantumtech/Reel04SevenRegisters";
+import { Reel05Enquiry } from "./quantumtech/Reel05Enquiry";
 import { waitForQuantumFonts } from "./quantumtech/fonts";
+import { HOOK_BANK } from "./quantumtech/scripts/hooks";
 import { FiveDaysToThirtyMinutes } from "./FiveDaysToThirtyMinutes";
 import { OnboardedBeforeDayOne } from "./OnboardedBeforeDayOne";
 import { OneEmployeeEndToEnd } from "./OneEmployeeEndToEnd";
@@ -435,8 +440,102 @@ export const RemotionRoot: React.FC = () => {
             durationSeconds: 47,
             voSrc: "audio/quantumtech-reel-2.mp3",
             musicSrc: "",
+            hookId: "default",
           }}
         />
+        <Composition
+          id="Reel03-Results"
+          component={Reel03Results}
+          durationInFrames={1200}
+          fps={30}
+          width={1080}
+          height={1920}
+          calculateMetadata={async ({ props }) => {
+            await waitForQuantumFonts();
+            return {
+              durationInFrames: Math.round(props.durationSeconds * 30),
+            };
+          }}
+          defaultProps={{
+            title: "रिज़ल्ट वाली रात",
+            brandName: "Quantum Tech Digital",
+            platformTag: "School Management Platform",
+            durationSeconds: 40,
+            voSrc: "",
+            musicSrc: "",
+            hookId: "default",
+          }}
+        />
+        <Composition
+          id="Reel04-SevenRegisters"
+          component={Reel04SevenRegisters}
+          durationInFrames={1350}
+          fps={30}
+          width={1080}
+          height={1920}
+          calculateMetadata={async ({ props }) => {
+            await waitForQuantumFonts();
+            return {
+              durationInFrames: Math.round(props.durationSeconds * 30),
+            };
+          }}
+          defaultProps={{
+            title: "सात रजिस्टर",
+            brandName: "Quantum Tech Digital",
+            platformTag: "School Management Platform",
+            durationSeconds: 45,
+            voSrc: "",
+            musicSrc: "",
+            hookId: "default",
+          }}
+        />
+        <Composition
+          id="Reel05-Enquiry"
+          component={Reel05Enquiry}
+          durationInFrames={960}
+          fps={30}
+          width={1080}
+          height={1920}
+          calculateMetadata={async ({ props }) => {
+            await waitForQuantumFonts();
+            return {
+              durationInFrames: Math.round(props.durationSeconds * 30),
+            };
+          }}
+          defaultProps={{
+            title: "इंक्वायरी बुक",
+            brandName: "Quantum Tech Digital",
+            platformTag: "School Management Platform",
+            durationSeconds: 32,
+            voSrc: "",
+            musicSrc: "",
+            hookId: "default",
+          }}
+        />
+        <Folder name="Hooks">
+          {HOOK_BANK.map((hook) => (
+            <Composition
+              key={hook.id}
+              id={hook.compId}
+              component={HookClip}
+              durationInFrames={Math.round(hook.durationSeconds * 30)}
+              fps={30}
+              width={1080}
+              height={1920}
+              calculateMetadata={async () => {
+                await waitForQuantumFonts();
+                return {
+                  durationInFrames: Math.round(hook.durationSeconds * 30),
+                };
+              }}
+              defaultProps={{
+                hookId: hook.id,
+                brandName: "Quantum Tech Digital",
+                platformTag: "School Management Platform",
+              }}
+            />
+          ))}
+        </Folder>
       </Folder>
 
       <Folder name="Elements">

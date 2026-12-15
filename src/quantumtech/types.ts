@@ -11,9 +11,46 @@ export type SceneKind =
   | "lostReceipt"
   | "feesPhone"
   | "qrDirectFlow"
-  | "feesDashboard";
+  | "feesDashboard"
+  | "nightLamp"
+  | "manualMarksTear"
+  | "parentLine"
+  | "marksPrinter"
+  | "examSuitePhone"
+  | "clockPunchline"
+  | "sevenRegistersRain"
+  | "almirahTermites"
+  | "accountantWalkout"
+  | "allInOneDashboard"
+  | "shieldAudit"
+  | "enquiryDesk"
+  | "enquiryPageFlip"
+  | "moneyLoss"
+  | "followupPhone";
 
 export type QuantumThemeVariant = "dark" | "whiteBlue";
+
+export type HookId =
+  | "default"
+  | "hook-1-money-leak"
+  | "hook-2-missing-kids"
+  | "hook-3-small-town"
+  | "hook-4-almirah"
+  | "hook-5-no-computer";
+
+export type HookDefinition = {
+  readonly id: Exclude<HookId, "default">;
+  readonly compId: string;
+  readonly label: string;
+  readonly hindi: string;
+  readonly latin: string;
+  readonly voText: string;
+  readonly emotion: string;
+  readonly isSolution: boolean;
+  readonly durationSeconds: number;
+  readonly badgeText: string;
+  readonly metricText: string;
+};
 
 export type TransitionKind = "cut" | "whipLeft" | "whipRight" | "wipe";
 
