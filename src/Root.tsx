@@ -1,5 +1,7 @@
 import { Composition, Folder } from "remotion";
 import { BrandIntro } from "./BrandIntro";
+import { DxySideStage } from "./dxy/DxySideStage";
+import { waitForDxyFonts } from "./dxy/theme";
 import { HookClip } from "./quantumtech/HookClip";
 import { Reel01Attendance } from "./quantumtech/Reel01Attendance";
 import { Reel02Fees } from "./quantumtech/Reel02Fees";
@@ -536,6 +538,21 @@ export const RemotionRoot: React.FC = () => {
             />
           ))}
         </Folder>
+      </Folder>
+
+      <Folder name="DxySide">
+        <Composition
+          id="DxySideStage"
+          component={DxySideStage}
+          durationInFrames={195}
+          fps={30}
+          width={1920}
+          height={1080}
+          calculateMetadata={async () => {
+            await waitForDxyFonts();
+            return { durationInFrames: 195 };
+          }}
+        />
       </Folder>
 
       <Folder name="Elements">
