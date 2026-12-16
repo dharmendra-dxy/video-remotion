@@ -309,8 +309,8 @@ export const PhonePlatform3D: React.FC<{
           { sub: "Hindi", m: "94", g: "A+" },
           { sub: "English", m: "85", g: "A" },
         ];
-        const filled = Math.min(4, Math.floor(localFrame / 16) + 1);
-        const autoDone = localFrame >= 76;
+        const filled = Math.min(4, Math.floor(localFrame / 18) + 1);
+        const autoDone = localFrame >= 94;
 
         rows.forEach((r, idx) => {
           const ry = 250 + idx * 165;

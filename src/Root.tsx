@@ -1,5 +1,6 @@
 import { Composition, Folder } from "remotion";
 import { BrandIntro } from "./BrandIntro";
+import { DxySideLogo } from "./dxy/DxySideLogo";
 import { DxySideStage } from "./dxy/DxySideStage";
 import { waitForDxyFonts } from "./dxy/theme";
 import { HookClip } from "./quantumtech/HookClip";
@@ -448,7 +449,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Reel03-Results"
           component={Reel03Results}
-          durationInFrames={1200}
+          durationInFrames={1230}
           fps={30}
           width={1080}
           height={1920}
@@ -462,8 +463,8 @@ export const RemotionRoot: React.FC = () => {
             title: "रिज़ल्ट वाली रात",
             brandName: "Quantum Tech Digital",
             platformTag: "School Management Platform",
-            durationSeconds: 40,
-            voSrc: "",
+            durationSeconds: 41,
+            voSrc: "audio/quantumtech-reel-3.mp3",
             musicSrc: "",
             hookId: "default",
           }}
@@ -552,6 +553,32 @@ export const RemotionRoot: React.FC = () => {
             await waitForDxyFonts();
             return { durationInFrames: 195 };
           }}
+        />
+        <Composition
+          id="DxySideLogo"
+          component={DxySideLogo}
+          durationInFrames={150}
+          fps={30}
+          width={1920}
+          height={1080}
+          calculateMetadata={async () => {
+            await waitForDxyFonts();
+            return { durationInFrames: 150 };
+          }}
+          defaultProps={{ layout: "horizontal" as const }}
+        />
+        <Composition
+          id="DxySideLogo-Vertical"
+          component={DxySideLogo}
+          durationInFrames={150}
+          fps={30}
+          width={1080}
+          height={1920}
+          calculateMetadata={async () => {
+            await waitForDxyFonts();
+            return { durationInFrames: 150 };
+          }}
+          defaultProps={{ layout: "stacked" as const }}
         />
       </Folder>
 

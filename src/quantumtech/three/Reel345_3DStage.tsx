@@ -105,7 +105,7 @@ export const Reel345_3DStage: React.FC<{
       })
     : 1;
 
-  const showPrinter = activeBeat.scene === "marksPrinter" && localFrame >= 165;
+  const showPrinter = activeBeat.scene === "marksPrinter" && localFrame >= 188;
   const showGlassDash =
     activeBeat.scene === "allInOneDashboard" && localFrame >= 210;
 
@@ -167,7 +167,7 @@ export const Reel345_3DStage: React.FC<{
             scale={interpolate(phonePop, [0, 1], [0.24, 0.62])}
           />
         )}
-      {showPrinter && <ReportCardPrinter3D localFrame={localFrame - 165} />}
+      {showPrinter && <ReportCardPrinter3D localFrame={localFrame - 188} />}
 
       {/* Reel 3 Beat 5: Parent Portal Result Phone */}
       {activeBeat.scene === "examSuitePhone" && (

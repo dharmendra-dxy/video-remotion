@@ -13,9 +13,9 @@ export const ManualMarksTear2D: React.FC = () => {
   const { fps } = useVideoConfig();
 
   const cardEnter = spring({ frame, fps, config: ENTER });
-  const filledRows = Math.min(4, Math.floor(frame / 14) + 1);
-  const hasError = frame >= 76;
-  const tear = interpolate(frame, [112, 165], [0, 1], {
+  const filledRows = Math.min(4, Math.floor(frame / 20) + 1);
+  const hasError = frame >= 112;
+  const tear = interpolate(frame, [136, 192], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.32, 0, 0.22, 1),
@@ -223,9 +223,9 @@ export const ParentLine2D: React.FC = () => {
   const { fps } = useVideoConfig();
 
   const bubbles = [
-    { delay: 4, text: "“सर, मेरे बच्चे के नंबर ग़लत जुड़े हैं!”", x: 96, y: 470 },
-    { delay: 24, text: "“Hindi में 84 थे, टोटल में 74 लिखा है!”", x: 148, y: 690 },
-    { delay: 44, text: "“रिपोर्ट कार्ड दोबारा कब मिलेगा?”", x: 108, y: 910 },
+    { delay: 42, text: "“सर, मेरे बच्चे के नंबर ग़लत जुड़े हैं!”", x: 96, y: 470 },
+    { delay: 78, text: "“Hindi में 84 थे, टोटल में 74 लिखा है!”", x: 148, y: 690 },
+    { delay: 110, text: "“रिपोर्ट कार्ड दोबारा कब मिलेगा?”", x: 108, y: 910 },
   ];
 
   return (
@@ -379,7 +379,7 @@ export const ClockPunchline2D: React.FC = () => {
   const { fps } = useVideoConfig();
 
   const cardPop = spring({ frame, fps, config: POP });
-  const sweep = interpolate(frame, [10, 52], [0, 1], {
+  const sweep = interpolate(frame, [6, 46], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.22, 1, 0.36, 1),
