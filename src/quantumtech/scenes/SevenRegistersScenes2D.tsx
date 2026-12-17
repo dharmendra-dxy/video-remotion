@@ -28,7 +28,7 @@ export const AlmirahTermites2D: React.FC = () => {
     easing: Easing.bezier(0.22, 1, 0.36, 1),
   });
 
-  const stampPop = spring({ frame: Math.max(0, frame - 140), fps, config: POP });
+  const stampPop = spring({ frame: Math.max(0, frame - 188), fps, config: POP });
 
   return (
     <div
@@ -139,7 +139,7 @@ export const AlmirahTermites2D: React.FC = () => {
         />
 
         {/* Missing File Stamp */}
-        {frame >= 140 && (
+        {frame >= 188 && (
           <div
             style={{
               position: "absolute",
@@ -304,10 +304,10 @@ export const AllInOneOverlay2D: React.FC<{
   const frame = useCurrentFrame(); // 0..360
   const { fps } = useVideoConfig();
 
-  const isExcelPhase = frame >= 210;
-  const excelEnter = spring({ frame: Math.max(0, frame - 214), fps, config: POP });
+  const isExcelPhase = frame >= 186;
+  const excelEnter = spring({ frame: Math.max(0, frame - 188), fps, config: POP });
   const uploadPct = Math.round(
-    interpolate(frame, [224, 305], [0, 100], {
+    interpolate(frame, [196, 268], [0, 100], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: Easing.bezier(0.22, 1, 0.36, 1),

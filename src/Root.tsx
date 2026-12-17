@@ -472,7 +472,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Reel04-SevenRegisters"
           component={Reel04SevenRegisters}
-          durationInFrames={1350}
+          durationInFrames={1440}
           fps={30}
           width={1080}
           height={1920}
@@ -486,8 +486,8 @@ export const RemotionRoot: React.FC = () => {
             title: "सात रजिस्टर",
             brandName: "Quantum Tech Digital",
             platformTag: "School Management Platform",
-            durationSeconds: 45,
-            voSrc: "",
+            durationSeconds: 48,
+            voSrc: "audio/quantumtech-reel-4.mp3",
             musicSrc: "",
             hookId: "default",
           }}
@@ -495,7 +495,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Reel05-Enquiry"
           component={Reel05Enquiry}
-          durationInFrames={960}
+          durationInFrames={1026}
           fps={30}
           width={1080}
           height={1920}
@@ -509,8 +509,8 @@ export const RemotionRoot: React.FC = () => {
             title: "इंक्वायरी बुक",
             brandName: "Quantum Tech Digital",
             platformTag: "School Management Platform",
-            durationSeconds: 32,
-            voSrc: "",
+            durationSeconds: 34.2,
+            voSrc: "audio/quantumtech-reel-5.mp3",
             musicSrc: "",
             hookId: "default",
           }}

@@ -13,12 +13,12 @@ export const EnquiryPageFlip2D: React.FC = () => {
   const { fps } = useVideoConfig();
 
   const cardEnter = spring({ frame, fps, config: ENTER });
-  const flipDeg = interpolate(frame, [18, 66], [0, -170], {
+  const flipDeg = interpolate(frame, [105, 155], [0, -170], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.4, 0, 0.2, 1),
   });
-  const walkAcross = interpolate(frame, [60, 150], [0, 1], {
+  const walkAcross = interpolate(frame, [158, 224], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.22, 1, 0.36, 1),
@@ -203,20 +203,20 @@ export const MoneyLoss2D: React.FC = () => {
   const frame = useCurrentFrame(); // 0..180
   const { fps } = useVideoConfig();
 
-  const countProg = interpolate(frame, [8, 72], [0, 1], {
+  const countProg = interpolate(frame, [12, 98], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.16, 1, 0.3, 1),
   });
-  const isLost = frame >= 86;
+  const isLost = frame >= 106;
   const dropY = isLost
-    ? interpolate(frame, [86, 125], [0, 34], {
+    ? interpolate(frame, [106, 145], [0, 34], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
         easing: Easing.bezier(0.22, 1, 0.36, 1),
       })
     : 0;
-  const stampPop = spring({ frame: Math.max(0, frame - 92), fps, config: POP });
+  const stampPop = spring({ frame: Math.max(0, frame - 112), fps, config: POP });
   const amount = Math.round(480000 * countProg);
 
   return (
@@ -312,7 +312,7 @@ export const FollowupSourceChips2D: React.FC<{
     <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
       {chips.map((label, idx) => {
         const p = pos[idx % pos.length];
-        const delay = 16 + idx * 8;
+        const delay = 100 + idx * 32;
         const sp = spring({ frame: Math.max(0, frame - delay), fps, config: POP });
         const opacity = interpolate(Math.max(0, frame - delay), [0, 4], [0, 1], {
           extrapolateLeft: "clamp",

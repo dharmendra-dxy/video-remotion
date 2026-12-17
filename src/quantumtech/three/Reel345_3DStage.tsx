@@ -107,7 +107,7 @@ export const Reel345_3DStage: React.FC<{
 
   const showPrinter = activeBeat.scene === "marksPrinter" && localFrame >= 188;
   const showGlassDash =
-    activeBeat.scene === "allInOneDashboard" && localFrame >= 210;
+    activeBeat.scene === "allInOneDashboard" && localFrame >= 186;
 
   const isVisible3D = SCENES_WITH_3D.has(activeBeat.scene);
   const bgColor = activeBeat.isSolution
@@ -190,7 +190,7 @@ export const Reel345_3DStage: React.FC<{
             scale={interpolate(phonePop, [0, 1], [0.24, 0.62])}
           />
         )}
-      {showGlassDash && <DashboardGlass3D localFrame={localFrame - 210} />}
+      {showGlassDash && <DashboardGlass3D localFrame={localFrame - 186} />}
 
       {/* Reel 4 Beat 5: Security Shield + Backup Halo */}
       {activeBeat.scene === "shieldAudit" && (
